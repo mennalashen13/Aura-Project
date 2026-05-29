@@ -1,0 +1,27 @@
+
+
+
+<main class="category-page">
+  
+  <div class="page-header">
+    <a routerLink="/" class="back-link">← Back</a>
+    <h1>{{ category?.name }}</h1>
+  </div>
+
+  <div class="products-grid" *ngIf="!loading">
+    <div class="empty" *ngIf="products.length === 0">No products yet.</div>
+    <div class="product-card" *ngFor="let product of products">
+      <div class="product-img">
+        <img *ngIf="product.images.length > 0" [src]="product.images[0].imageUrl" [alt]="product.name" />
+        <div *ngIf="product.images.length === 0" class="img-placeholder"></div>
+      </div>
+      <div class="product-info">
+        <h3>{{ product.name }}</h3>
+        <p class="description">{{ product.description }}</p>
+        <span class="price">EGP {{ product.price | number:'1.0-0' }}</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="loading" *ngIf="loading">Loading...</div>
+</main>

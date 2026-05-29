@@ -1,0 +1,33 @@
+<div class="admin-layout">
+  <aside class="sidebar">
+    <div class="sidebar-brand">Aura Admin</div>
+    <nav>
+      <a routerLink="/admin/dashboard" routerLinkActive="active">Dashboard</a>
+      <a routerLink="/admin/categories" routerLinkActive="active">Categories</a>
+      <a routerLink="/admin/products" routerLinkActive="active">Products</a>
+    </nav>
+    <button class="btn-logout" (click)="logout()">Logout</button>
+  </aside>
+
+  <main class="admin-content">
+    <h1>Dashboard</h1>
+    <div class="stats">
+      <div class="stat-card">
+        <span class="stat-number">{{ categories.length }}</span>
+        <span class="stat-label">Categories</span>
+      </div>
+    </div>
+
+    <h2>Categories</h2>
+    <div class="categories-grid" *ngIf="!loading">
+      <a class="cat-card" *ngFor="let cat of categories" [routerLink]="['/admin/categories']">
+        <div class="cat-img">
+          <img *ngIf="cat.imageUrl" [src]="cat.imageUrl" [alt]="cat.name" />
+          <div *ngIf="!cat.imageUrl" class="img-placeholder"></div>
+        </div>
+        <span>{{ cat.name }}</span>
+      </a>
+    </div>
+    <div class="loading" *ngIf="loading">Loading...</div>
+  </main>
+</div>

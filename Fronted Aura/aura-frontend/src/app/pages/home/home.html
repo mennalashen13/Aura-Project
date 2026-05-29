@@ -1,0 +1,22 @@
+<main class="home">
+  <section class="hero">
+    <h1>Aura Accessories</h1>
+    <p>Timeless pieces for the modern soul</p>
+  </section>
+
+  <section class="categories">
+    <h2>Shop by Category</h2>
+    <div class="categories-grid" *ngIf="!loading">
+      <a class="category-card" *ngFor="let cat of categories" [routerLink]="['/category', cat.id]">
+        <div class="category-img">
+          <img *ngIf="cat.imageUrl" [src]="cat.imageUrl" [alt]="cat.name" />
+          <div *ngIf="!cat.imageUrl" class="img-placeholder"></div>
+        </div>
+        <h3>{{ cat.name }}</h3>
+      </a>
+    </div>
+    <div class="loading" *ngIf="loading">
+      <span>Loading...</span>
+    </div>
+  </section>
+</main>
