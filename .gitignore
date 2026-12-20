@@ -1,0 +1,16 @@
+[Bb]in/
+[Oo]bj/
+.vs/
+*.user
+*.suo
+*.db
+*.db-shm
+*.db-wal
+.idea/
+node_modules/
+dist/
+.angular/
+npm-debug.log*
+appsettings.json
+.env
+*.pfx 
