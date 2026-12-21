@@ -3,6 +3,7 @@ Aura Accessories
 A full-stack accessories storefront with an admin panel: a public shop for browsing and searching products, and a protected admin area for managing categories and products.
 
 Live demo: https://aura-project-aura-frontend.vercel.app
+Admin panel: https://aura-project-aura-frontend.vercel.app/admin/login
 
 
 TECH STACK
